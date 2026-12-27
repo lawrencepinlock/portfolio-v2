@@ -46,10 +46,9 @@ export function ContactSection({ profile }) {
               )}
 
               <p className="text-sm leading-relaxed text-fg-secondary">
-                The quickest way to reach me is via the form, email, or
-                LinkedIn. Whether it&apos;s about a backend engineering role,
-                API integration work, or web collaboration, feel free to reach
-                out.
+                Open to Backend Developer and API Engineer opportunities. Reach
+                out directly via the contact form, email, or LinkedIn—or grab my
+                résumé below.
               </p>
 
               <div className="space-y-3 pt-1 text-sm">

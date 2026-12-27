@@ -2,8 +2,9 @@ export const skillCategories = [
   {
     id: "backend",
     title: "Backend & Runtimes",
+    tier: "core",
     description:
-      "Server-side frameworks and languages used for API development and production services.",
+      "Primary server-side frameworks and languages used for production APIs and microservices.",
     badgeVariant: "backend",
     skills: [
       "Node.js",
@@ -19,8 +20,9 @@ export const skillCategories = [
   {
     id: "apis-data",
     title: "APIs & Data",
+    tier: "core",
     description:
-      "Service communication protocols, relational databases, and query tuning.",
+      "Service-to-service communication protocols, relational databases, and SQL performance tuning.",
     badgeVariant: "api",
     skills: [
       "REST API",
@@ -34,15 +36,16 @@ export const skillCategories = [
   {
     id: "frontend",
     title: "Frontend & Web UI",
+    tier: "supporting",
     description:
-      "Modern JavaScript frameworks and styling tools for building responsive interfaces.",
+      "Modern JavaScript frameworks and styling tools for building clean, responsive interfaces.",
     badgeVariant: "frontend",
     skills: [
+      "JavaScript",
       "Next.js",
       "React",
       "Vue.js",
       "Nuxt.js",
-      "JavaScript",
       "Tailwind CSS",
       "HTML",
       "CSS",
@@ -51,8 +54,9 @@ export const skillCategories = [
   {
     id: "tools-cloud",
     title: "Tools & Cloud",
+    tier: "supporting",
     description:
-      "Deployment, containerization, version control, and API testing workflow tools.",
+      "Containerization, cloud deployment, version control, and API testing tools.",
     badgeVariant: "tool",
     skills: [
       "Git",

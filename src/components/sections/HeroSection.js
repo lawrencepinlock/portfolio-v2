@@ -56,20 +56,23 @@ export function HeroSection({
           </div>
 
           <p className="max-w-[60ch] text-base leading-relaxed text-fg-secondary sm:text-lg">
-            Building scalable <span className="text-fg">REST APIs</span>,{" "}
-            <span className="text-fg">gRPC microservices</span>, and{" "}
-            <span className="text-fg">financial platform integrations</span>{" "}
-            for digital remittance and loan services—paired with modern frontend
-            experience in Vue.js, Nuxt.js, and Next.js.
+            Backend engineer designing{" "}
+            <span className="font-medium text-fg">REST APIs</span>,{" "}
+            <span className="font-medium text-fg">gRPC microservices</span>, and{" "}
+            <span className="font-medium text-fg">API integrations</span> with{" "}
+            <span className="font-medium text-fg">Node.js</span>,{" "}
+            <span className="font-medium text-fg">NestJS</span>, and{" "}
+            <span className="font-medium text-fg">Laravel</span>—supporting
+            financial remittance and loan platforms alongside modern web UIs.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Button href="#projects" variant="primary" size="lg">
-              View Projects
+              View My Work
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
             <Button href="#contact" variant="secondary" size="lg">
-              Get in Touch
+              Contact Me
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </Button>
             <ResumeButton resume={profile.resume} variant="terminal" size="lg" />

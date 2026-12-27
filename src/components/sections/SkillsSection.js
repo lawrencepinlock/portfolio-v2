@@ -34,21 +34,35 @@ export function SkillsSection({ categories = [] }) {
         <div className="grid gap-5 md:grid-cols-2">
           {categories.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.id] ?? Server;
+            const isCore = category.tier === "core";
 
             return (
               <RevealOnScroll key={category.id} delay={idx * 70} className="h-full">
                 <Card
                   interactive
-                  className="flex h-full flex-col justify-between gap-5 p-6"
+                  className={`flex h-full flex-col justify-between gap-5 p-6 ${
+                    isCore ? "border-accent-border/50" : ""
+                  }`}
                 >
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface-elevated text-accent-cyan">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
+                          isCore
+                            ? "border-accent-border bg-accent-soft text-accent-cyan"
+                            : "border-line bg-surface-elevated text-fg-secondary"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <h3 className="text-base font-semibold text-fg">
+                        {category.title}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-[10px] tracking-wider text-fg-muted uppercase">
+                      {isCore ? "Core Focus" : "Supporting"}
                     </span>
-                    <h3 className="text-base font-semibold text-fg">
-                      {category.title}
-                    </h3>
                   </div>
                   <p className="text-sm leading-relaxed text-fg-secondary">
                     {category.description}

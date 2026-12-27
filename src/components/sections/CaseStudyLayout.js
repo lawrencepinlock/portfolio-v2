@@ -4,7 +4,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  Image as ImageIcon,
   MapPin,
+  Terminal,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +15,8 @@ import { GithubIcon } from "@/components/ui/SocialIcons";
 
 /**
  * Reusable case-study layout for /projects/[slug] (Server Component).
- * Renders only sections supported by the project's verified data.
+ * Clearly separates Overview, Problem, Implementation, Contributions, Learnings,
+ * and optional API / visual asset slots without fabricating screenshots or metrics.
  */
 export function CaseStudyLayout({ project, prevProject, nextProject }) {
   const study = project.caseStudy;
@@ -29,7 +32,7 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
         className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-accent-glow"
       />
 
-      <article className="relative mx-auto max-w-4xl space-y-12 px-6 py-16 sm:px-8 sm:py-20">
+      <article className="relative mx-auto max-w-4xl space-y-10 px-6 py-16 sm:px-8 sm:py-20">
         {/* Back link */}
         <div>
           <Link
@@ -42,7 +45,7 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
         </div>
 
         {/* Case study header */}
-        <header className="space-y-5 border-b border-line pb-10">
+        <header className="space-y-5 border-b border-line pb-8">
           <div className="flex flex-wrap items-center gap-2.5">
             <Badge variant="api">
               {project.index} / {project.type}
@@ -65,7 +68,7 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
           </div>
 
           <p className="max-w-[65ch] text-base leading-relaxed text-fg-secondary">
-            {study?.overview ?? project.summary}
+            {project.summary}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -93,6 +96,30 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
             ))}
           </ul>
         </section>
+
+        {/* 01 / Overview */}
+        {study?.overview && (
+          <Card as="section" className="space-y-3 p-6 sm:p-7">
+            <h2 className="font-mono text-xs font-medium tracking-wider text-accent-cyan uppercase">
+              01 / Overview
+            </h2>
+            <p className="text-sm leading-relaxed text-fg-secondary sm:text-base">
+              {study.overview}
+            </p>
+          </Card>
+        )}
+
+        {/* 02 / Problem */}
+        {study?.problem && (
+          <Card as="section" className="space-y-3 p-6 sm:p-7">
+            <h2 className="font-mono text-xs font-medium tracking-wider text-accent-cyan uppercase">
+              02 / Problem Statement
+            </h2>
+            <p className="text-sm leading-relaxed text-fg-secondary sm:text-base">
+              {study.problem}
+            </p>
+          </Card>
+        )}
 
         {/* Structured data flow */}
         {project.dataFlow?.length > 0 && (
@@ -126,23 +153,11 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
           </section>
         )}
 
-        {/* Problem */}
-        {study?.problem && (
-          <Card as="section" className="space-y-3 p-6 sm:p-7">
-            <h2 className="font-mono text-xs font-medium tracking-wider text-accent-cyan uppercase">
-              01 / Problem Statement
-            </h2>
-            <p className="text-sm leading-relaxed text-fg-secondary sm:text-base">
-              {study.problem}
-            </p>
-          </Card>
-        )}
-
-        {/* Implementation details */}
+        {/* 03 / Implementation details */}
         {study?.implementation?.length > 0 && (
           <section className="space-y-4">
             <h2 className="font-mono text-xs font-medium tracking-wider text-accent-cyan uppercase">
-              02 / Implementation Details
+              03 / Implementation Details
             </h2>
             <Card className="p-6 sm:p-7">
               <ul className="space-y-3">
@@ -163,12 +178,12 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
           </section>
         )}
 
-        {/* My contributions & learnings */}
+        {/* 04 / My contributions & 05 / Key learnings */}
         <div className="grid gap-5 md:grid-cols-2">
           {study?.contributions?.length > 0 && (
             <Card as="section" className="space-y-4 p-6">
               <h2 className="font-mono text-xs font-medium tracking-wider text-accent-cyan uppercase">
-                03 / My Contributions
+                04 / My Contributions
               </h2>
               <ul className="space-y-2.5">
                 {study.contributions.map((item) => (
@@ -190,7 +205,7 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
           {study?.learnings?.length > 0 && (
             <Card as="section" className="space-y-4 p-6">
               <h2 className="font-mono text-xs font-medium tracking-wider text-accent-cyan uppercase">
-                04 / Key Learnings
+                05 / Key Learnings
               </h2>
               <ul className="space-y-2.5">
                 {study.learnings.map((item) => (
@@ -209,6 +224,54 @@ export function CaseStudyLayout({ project, prevProject, nextProject }) {
             </Card>
           )}
         </div>
+
+        {/* API contract example (when applicable) */}
+        {study?.apiExample && (
+          <section className="space-y-3">
+            <h2 className="font-mono text-xs font-medium tracking-wider text-fg-muted uppercase">
+              {study.apiExample.title}
+            </h2>
+            <Card
+              variant="terminal"
+              title={`${project.slug}.contract.json`}
+              headerRight={
+                <Terminal
+                  className="ml-auto h-3.5 w-3.5 text-fg-muted"
+                  aria-hidden="true"
+                />
+              }
+            >
+              <div className="space-y-3 p-5 sm:p-6">
+                <p className="font-mono text-xs text-fg-muted">
+                  {study.apiExample.note}
+                </p>
+                <pre className="overflow-x-auto rounded-lg border border-line bg-canvas/70 p-4 font-mono text-xs leading-relaxed text-fg-secondary">
+                  <code>{study.apiExample.snippet}</code>
+                </pre>
+              </div>
+            </Card>
+          </section>
+        )}
+
+        {/* Reusable visual asset slot */}
+        {study?.mediaPlaceholder && (
+          <section className="space-y-3">
+            <h2 className="font-mono text-xs font-medium tracking-wider text-fg-muted uppercase">
+              Project Visuals
+            </h2>
+            <Card className="flex flex-col items-center justify-center gap-2 border-dashed p-8 text-center">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface-elevated text-fg-muted">
+                <ImageIcon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-sm font-medium text-fg">
+                {study.mediaPlaceholder.title}
+              </p>
+              <p className="max-w-md text-xs text-fg-muted">
+                {study.mediaPlaceholder.caption}
+              </p>
+            </Card>
+          </section>
+        )}
 
         {/* Previous / Next navigation */}
         <nav

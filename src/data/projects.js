@@ -58,6 +58,21 @@ export const projects = [
         "Designing backend ingestion paths around continuous hardware events requires predictable payload handling.",
         "Coordinating sensor data, mapping APIs, and push notifications highlights the value of clear separation between ingestion and client delivery.",
       ],
+      apiExample: {
+        title: "Illustrative Sensor Event Payload",
+        note: "Conceptual example showing the kind of telemetry structure an IoT ingestion endpoint normalizes.",
+        snippet: `POST /api/v1/sensors/events
+{
+  "sensorId": "mag-tondo-01",
+  "occupied": true,
+  "coordinates": { "lat": 14.6167, "lng": 120.9667 },
+  "recordedAt": "2024-04-12T08:30:00Z"
+}`,
+      },
+      mediaPlaceholder: {
+        title: "System Architecture & Hardware Demo",
+        caption: "Space reserved for SenZer hardware setup or live violation map screenshots.",
+      },
     },
     tags: [
       { label: "IoT Sensors", variant: "backend" },
@@ -119,6 +134,10 @@ export const projects = [
         "Structuring routes clearly early in development makes adding new service pages far simpler over time.",
         "Designing for both patients and staff reinforces the importance of straightforward user flows on smaller screens.",
       ],
+      mediaPlaceholder: {
+        title: "Interface & Appointment Flow Preview",
+        caption: "Space reserved for MediCall booking flow and responsive layout screenshots.",
+      },
     },
     tags: [
       { label: "REST Routing", variant: "api" },
@@ -179,6 +198,23 @@ export const projects = [
         "Automated Postman collections catch contract mismatches early and give confidence when refactoring endpoints.",
         "Consistent validation and query structure keep Laravel APIs maintainable as feature requirements grow.",
       ],
+      apiExample: {
+        title: "Illustrative REST Endpoint Contract",
+        note: "Conceptual example illustrating structured JSON responses validated via Postman collections.",
+        snippet: `GET /api/v1/events/{eventCode}/sessions
+{
+  "status": "ok",
+  "data": {
+    "eventCode": "EVENT-2023",
+    "frameTemplate": "classic-strip",
+    "active": true
+  }
+}`,
+      },
+      mediaPlaceholder: {
+        title: "Postman Collection & Endpoint Verification",
+        caption: "Space reserved for API test run screenshots or route documentation.",
+      },
     },
     tags: [
       { label: "Laravel", variant: "backend" },
