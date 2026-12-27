@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Command, Menu, X } from "lucide-react";
 import { CommandPalette } from "@/components/interactive/CommandPalette";
+import { ThemeToggle } from "@/components/interactive/ThemeToggle";
 import { ResumeButton } from "@/components/ui/ResumeButton";
 import { cn } from "@/lib/utils";
 
@@ -141,7 +142,7 @@ export function Navbar({
                       "relative rounded-md px-3 py-2 font-mono text-xs transition-all duration-200",
                       isActive
                         ? "bg-accent-soft text-accent-cyan"
-                        : "text-fg-secondary hover:bg-white/5 hover:text-fg"
+                        : "text-fg-secondary hover:bg-fg/5 hover:text-fg"
                     )}
                   >
                     {item.label}
@@ -159,6 +160,8 @@ export function Navbar({
           </ul>
 
           <div className="ml-2 flex items-center gap-2 border-l border-line pl-3">
+            <ThemeToggle />
+
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -177,6 +180,8 @@ export function Navbar({
 
         {/* Mobile actions */}
         <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle className="h-9 w-9" />
+
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
@@ -222,7 +227,7 @@ export function Navbar({
                       "block rounded-md px-3 py-2.5 font-mono text-sm transition-colors",
                       isActive
                         ? "bg-accent-soft text-accent-cyan"
-                        : "text-fg-secondary hover:bg-white/5 hover:text-fg"
+                        : "text-fg-secondary hover:bg-fg/5 hover:text-fg"
                     )}
                   >
                     {item.label}

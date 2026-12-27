@@ -103,21 +103,21 @@ export function AboutSection({ profile, currentRole }) {
           <RevealOnScroll delay={140} direction="right" className="lg:col-span-5">
             <Card className="p-6">
               {profile.avatar && (
-                <div className="mb-5 flex items-center gap-4 border-b border-line pb-5">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line-strong bg-surface-elevated">
+                <div className="mb-5 flex flex-col items-center gap-4 border-b border-line pb-5 text-center sm:flex-row sm:items-center sm:text-left">
+                  <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-line-strong bg-surface-elevated sm:h-32 sm:w-32">
                     <Image
                       src={profile.avatar}
                       alt={profile.name}
                       fill
-                      sizes="64px"
-                      className="object-cover"
+                      sizes="(max-width: 640px) 112px, 128px"
+                      className="object-cover object-top"
                     />
                   </div>
-                  <div className="min-w-0 space-y-1">
-                    <h3 className="truncate text-base font-semibold text-fg">
+                  <div className="min-w-0 space-y-1.5">
+                    <h3 className="text-lg font-semibold text-fg">
                       {profile.name}
                     </h3>
-                    <p className="truncate font-mono text-xs text-accent-cyan">
+                    <p className="font-mono text-xs text-accent-cyan">
                       {profile.role}
                     </p>
                     {profile.availability?.openToWork && (

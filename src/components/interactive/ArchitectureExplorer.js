@@ -59,7 +59,7 @@ export function ArchitectureExplorer({ workflows = [] }) {
                   "cursor-pointer rounded-md px-3.5 py-2 font-mono text-xs font-medium transition-colors",
                   isSelected
                     ? "bg-accent-soft text-accent-cyan ring-1 ring-accent-border"
-                    : "text-fg-secondary hover:bg-white/5 hover:text-fg"
+                    : "text-fg-secondary hover:bg-fg/5 hover:text-fg"
                 )}
               >
                 {workflow.label}

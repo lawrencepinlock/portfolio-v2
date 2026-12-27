@@ -7,7 +7,7 @@ const VARIANTS = {
   secondary:
     "bg-surface-elevated text-fg border border-line-strong hover:border-accent-border hover:bg-surface-elevated/80",
   ghost:
-    "bg-transparent text-fg-secondary border border-transparent hover:text-fg hover:bg-white/5",
+    "bg-transparent text-fg-secondary border border-transparent hover:text-fg hover:bg-fg/5",
   terminal:
     "bg-accent-soft text-accent-cyan border border-accent-border font-mono hover:bg-accent/20 hover:text-fg",
 };

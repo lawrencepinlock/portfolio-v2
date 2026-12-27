@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Dark-only surface hierarchy */
   --color-canvas: #09090b;
@@ -42,6 +44,31 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
     monospace;
+}
+
+/* Light theme token overrides (WCAG AA contrast preserved across surfaces) */
+html.light {
+  color-scheme: light;
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f4f4f5;
+  --color-line: rgba(9, 9, 11, 0.09);
+  --color-line-strong: rgba(9, 9, 11, 0.18);
+  --color-fg: #09090b;
+  --color-fg-secondary: #52525b;
+  --color-fg-muted: #5b5b66;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-cyan: #0369a1;
+  --color-accent-soft: rgba(37, 99, 235, 0.1);
+  --color-accent-border: rgba(37, 99, 235, 0.32);
+  --color-status-ok: #15803d;
+  --color-status-warn: #b45309;
+  --color-status-err: #dc2626;
+  --shadow-card: 0 1px 2px 0 rgba(9, 9, 11, 0.04),
+    0 12px 28px -16px rgba(9, 9, 11, 0.12);
+  --shadow-terminal: 0 20px 50px -24px rgba(9, 9, 11, 0.18),
+    0 0 0 1px rgba(9, 9, 11, 0.06);
 }
 
 @keyframes status-pulse {
@@ -98,12 +125,27 @@
   background-size: 40px 40px;
 }
 
+html.light .bg-dev-grid {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+}
+
 /* Subtle radial blue-cyan glow positioned behind hero terminal */
 .bg-accent-glow {
   background: radial-gradient(
     ellipse 60% 45% at 50% 0%,
     rgba(59, 130, 246, 0.14),
     rgba(56, 189, 248, 0.05) 45%,
+    transparent 75%
+  );
+}
+
+html.light .bg-accent-glow {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(37, 99, 235, 0.1),
+    rgba(3, 105, 161, 0.04) 45%,
     transparent 75%
   );
 }

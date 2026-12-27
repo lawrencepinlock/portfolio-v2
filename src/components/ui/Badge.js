@@ -1,10 +1,11 @@
 import { cn } from "@/lib/utils";
 
 const VARIANTS = {
-  default: "bg-white/[0.04] text-fg-secondary border-line",
+  default: "bg-surface-elevated text-fg-secondary border-line",
   backend: "bg-accent-soft text-accent-cyan border-accent-border",
-  api: "bg-sky-500/10 text-sky-300 border-sky-400/30",
-  frontend: "bg-indigo-500/10 text-indigo-300 border-indigo-400/30",
+  api: "bg-sky-500/10 text-sky-700 border-sky-600/30 dark:text-sky-300 dark:border-sky-400/30",
+  frontend:
+    "bg-indigo-500/10 text-indigo-700 border-indigo-600/30 dark:text-indigo-300 dark:border-indigo-400/30",
   tool: "bg-surface-elevated text-fg-muted border-line",
   status: "bg-status-ok/10 text-status-ok border-status-ok/30",
 };

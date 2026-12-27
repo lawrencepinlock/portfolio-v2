@@ -6,7 +6,7 @@ export const profile = {
     "Backend Developer building REST APIs, gRPC microservices, and financial platform integrations with modern frontend fluency in Vue, Nuxt, and Next.js.",
   location: "Caloocan City, Metro Manila, PH",
   email: "pinlaclcb@gmail.com",
-  avatar: "/pinlac-profile.jpg",
+  avatar: "/pinlac-profile.png",
   availability: {
     status: "Available for Work",
     openToWork: true,

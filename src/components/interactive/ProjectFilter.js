@@ -73,7 +73,7 @@ export function ProjectFilter({ projects = [], categories = [] }) {
                   "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-colors",
                   isSelected
                     ? "bg-accent-soft text-accent-cyan ring-1 ring-accent-border"
-                    : "text-fg-secondary hover:bg-white/5 hover:text-fg"
+                    : "text-fg-secondary hover:bg-fg/5 hover:text-fg"
                 )}
               >
                 <span>{category.label}</span>
