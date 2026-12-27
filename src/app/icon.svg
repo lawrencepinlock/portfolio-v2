@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <rect width="32" height="32" rx="7" fill="#09090b" />
+  <path
+    d="M6 8H9V21H14V24H6V8Z"
+    fill="#38bdf8"
+  />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M17 8H23.5C24.8807 8 26 9.11929 26 10.5V15.5C26 16.8807 24.8807 18 23.5 18H20V24H17V8ZM20 11V15H23V11H20Z"
+    fill="#38bdf8"
+  />
+</svg>
